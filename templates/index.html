@@ -1,0 +1,118 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Car Sales Forecasting & Analysis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body class="light-mode">
+    <div id="preloader" class="preloader">CarSales<span>.</span><span>.</span><span>.</span></div>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h3>CarSales</h3>
+      </div>
+      <nav>
+        <a href="#" class="nav-link active" data-page="dashboard"><i class='bx bx-home'></i> Dashboard</a>
+        <a href="#" class="nav-link" data-page="forecast"><i class='bx bx-line-chart'></i> Forecast</a>
+        <a href="#" class="nav-link" data-page="insights"><i class='bx bx-lightbulb'></i> Insights</a>
+        <a href="#" class="nav-link" data-page="upload"><i class='bx bx-upload'></i> Upload</a>
+        <div class="theme-toggle"><button id="toggleTheme">Toggle Neon Mode</button></div>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1>Car Sales Forecasting & Analysis</h1>
+      </header>
+
+      <section id="page-dashboard" class="page page-active">
+        <div class="controls">
+          <div>
+            <label>Year:</label>
+            <select id="filterYear"><option value="">All</option></select>
+            <label>Brand:</label>
+            <select id="filterBrand"><option value="">All</option></select>
+            <label>Model:</label>
+            <select id="filterModel"><option value="">All</option></select>
+            <button id="applyFilters">Apply</button>
+          </div>
+        </div>
+
+        <div class="kpi-cards" id="kpis">
+          <!-- KPI cards injected here -->
+        </div>
+
+        <div class="charts-grid">
+          <div class="card" id="monthlyTrendCard">
+            <h3>Monthly Sales Trend</h3>
+            <div id="monthlyTrend"></div>
+          </div>
+
+          <div class="card" id="brandShareCard">
+            <h3>Brand Market Share</h3>
+            <div id="brandShare"></div>
+          </div>
+
+          <div class="card" id="topModelsCard">
+            <h3>Top Selling Models</h3>
+            <div id="topModels"></div>
+          </div>
+
+          <div class="card" id="modelCompareCard">
+            <h3>Model Comparison (Top 5)</h3>
+            <div id="modelCompare"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-forecast" class="page">
+        <div class="card">
+          <h3>Forecast Settings</h3>
+          <label>Horizon (months)</label>
+          <input id="horizon" type="number" value="12" min="1" max="36">
+          <label>Select Models</label>
+          <div><label><input type="checkbox" value="linear" checked> Linear Regression</label></div>
+          <div><label><input type="checkbox" value="rf" checked> Random Forest</label></div>
+          <button id="runForecast">Run Forecast</button>
+        </div>
+        <div class="card">
+          <h3>Forecast Chart</h3>
+          <div id="forecastChart"></div>
+        </div>
+        <div class="card">
+          <h3>Forecast Table</h3>
+          <div id="forecastTable"></div>
+        </div>
+      </section>
+
+      <section id="page-insights" class="page">
+        <div class="card">
+          <h3>Auto Insights</h3>
+          <div id="insightsArea">Insights will be generated from dataset.</div>
+        </div>
+      </section>
+
+      <section id="page-upload" class="page">
+        <div class="card">
+          <h3>Upload Dataset</h3>
+          <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".csv,.xlsx,.xls">
+            <button type="submit">Upload & Clean</button>
+          </form>
+          <div><a id="downloadCleaned" href="/download/cleaned">Download cleaned dataset</a></div>
+        </div>
+        <div class="card">
+          <h3>Preview (first 50 rows)</h3>
+          <div id="previewTable"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+  </body>
+</html>
